@@ -615,7 +615,7 @@ class GPUDriveTorchEnv(GPUDriveGymEnv):
                     torch.nan_to_num(actions, nan=0).long().to(self.device)
                 )
                 action_value_tensor = self.action_keys_tensor[actions]
-
+                # print(f'actions: {action_value_tensor}')
             elif actions.dim() == 3:
                 if actions.shape[2] == 1:
                     actions = actions.squeeze(dim=2).to(self.device)
@@ -1164,7 +1164,31 @@ class GPUDriveTorchEnv(GPUDriveGymEnv):
         ego_states = self._get_ego_state(mask)
         partner_observations = self._get_partner_obs(mask)
         road_map_observations = self._get_road_map_obs(mask)
+        
+        # Debug road map observations
+        # import matplotlib.pyplot as plt
 
+        # x_idx = np.arange(0, road_map_observations.shape[1], 13)
+        # y_idx = np.arange(1, road_map_observations.shape[1], 13)
+        
+        # test = road_map_observations.cpu().numpy()        
+        # def get_endpoints(x, y, length, yaw):
+        #     """Compute the start and end points of a road segment."""
+        #     center = np.array([x, y])
+        #     start = center - np.array([length * np.cos(yaw), length * np.sin(yaw)])
+        #     end = center + np.array([length * np.cos(yaw), length * np.sin(yaw)])
+        #     return start, end
+        
+        # plt.scatter(test[0, x_idx], test[0, y_idx], color='k', s=0.5)
+        # for i in x_idx:
+        #     start, end = get_endpoints(
+        #         test[0, i],
+        #         test[0, i + 1],
+        #         test[0, i + 2],
+        #         test[0, i + 5],
+        #     )
+        #     plt.plot([start[0], end[0]], [start[1], end[1]], color='blue')
+        
         if (
             self.use_vbd
             and self.vbd_model is not None

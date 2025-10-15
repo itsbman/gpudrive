@@ -30,6 +30,8 @@ data/processed/testing/*
 data/processed/sampled/*
 data/processed/hand_designed/*
 analyze/figures/*
+gpudrive_cache
+resources
 
 # Logging
 /wandb
@@ -191,6 +193,10 @@ celerybeat.pid
 
 # SageMath parsed files
 *.sage.py
+
+# Debug
+debug/
+*.pkl
 
 # Environments
 .venv
